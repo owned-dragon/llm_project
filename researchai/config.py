@@ -1,0 +1,29 @@
+import os
+from dotenv import load_dotenv
+
+from . import APP_NAME, DEFAULT_MODEL, FALLBACK_MODEL, DEFAULT_GENERATION_CONFIG
+
+_env_loaded = False
+
+def load_env_once():
+    global _env_loaded
+    if not _env_loaded:
+        load_dotenv()
+        _env_loaded = True
+
+
+def get_api_key(provided: str | None = None) -> str:
+    load_env_once()
+    key = (provided or os.getenv("GEMINI_API_KEY", "")).strip()
+    if not key:
+        raise ValueError("GEMINI_API_KEY is not set. Provide it in the sidebar, .env, or env var.")
+    return key
+
+__all__ = [
+    "APP_NAME",
+    "DEFAULT_MODEL",
+    "FALLBACK_MODEL",
+    "DEFAULT_GENERATION_CONFIG",
+    "get_api_key",
+    "load_env_once",
+]
