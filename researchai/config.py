@@ -14,9 +14,18 @@ def load_env_once():
 
 def get_api_key(provided: str | None = None) -> str:
     load_env_once()
-    key = (provided or os.getenv("GEMINI_API_KEY", "")).strip()
+    key = (provided or os.getenv("API_KEY", "")).strip()
     if not key:
-        raise ValueError("GEMINI_API_KEY is not set. Provide it in the sidebar, .env, or env var.")
+        raise ValueError("API_KEY is not set. Provide it in the sidebar, .env, or env var.")
+    return key
+
+
+def get_omnidirection_key(provided: str | None = None) -> str:
+    """Read OMNIDIRECTION_API_KEY from environment/.env (or provided override)."""
+    load_env_once()
+    key = (provided or os.getenv("OMNIDIRECTION_API_KEY", "")).strip()
+    if not key:
+        raise ValueError("OMNIDIRECTION_API_KEY is not set. Provide it in .env or env var.")
     return key
 
 __all__ = [
@@ -25,5 +34,6 @@ __all__ = [
     "FALLBACK_MODEL",
     "DEFAULT_GENERATION_CONFIG",
     "get_api_key",
+    "get_omnidirection_key",
     "load_env_once",
 ]

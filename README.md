@@ -1,10 +1,11 @@
 # ResearchAI (Streamlit)
 
-Gemini-powered research assistant for students and general research.
+AI-powered research assistant for students and general research.
 
 ## Features
 - Student and Research modes
-- Gemini models: gemini-1.5-pro (default), gemini-1.5-flash
+- Multiple AI models with configurable parameters
+- Support for latest language models
 - Optional URL fetch to include context
 - Controls: temperature, top-p, top-k, max tokens
 - Session history with expanders
@@ -23,12 +24,12 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. Provide your Gemini API key
+3. Provide your API key
 - Using .env file (recommended for local dev):
-  - Edit the created `.env` and set `GEMINI_API_KEY=YOUR_KEY`
+  - Edit the created `.env` and set `API_KEY=YOUR_KEY`
 - Or export environment variable:
 ```bash
-export GEMINI_API_KEY=YOUR_KEY
+export API_KEY=YOUR_KEY
 ```
 - Or enter it in the app sidebar at runtime.
 
@@ -45,3 +46,4 @@ streamlit run streamlit_app.py
 ## Notes
 - Keep your API key secret. Do not commit or share it.
 - URL text fetch is basic; verify important claims from primary sources.
+- Use the "Custom model name" field with the exact model ID from your API access.
