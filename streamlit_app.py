@@ -21,6 +21,7 @@ from pyvis.network import Network
 from visualizer import plot_from_gemini, parse_gemini_chart_json
 from sections.quiz import render_quiz
 from sections.dashboards import render_dashboards
+from sections.notebooklm import render_notebooklm_features
 
 try:
     from pypdf import PdfReader
@@ -342,7 +343,7 @@ def main():
         st.caption("Tip: set API_KEY as an environment variable to skip entering it each time.")
 
         st.markdown("---")
-        section = st.radio("Section", ["Chat", "Quiz", "Dashboards"], index=0, horizontal=True)
+        section = st.radio("Section", ["Chat", "NotebookLM", "Quiz", "Dashboards"], index=0, horizontal=True)
 
     # Cancel summaries as soon as we switch away from Chat
     if section != "Chat":
@@ -446,6 +447,10 @@ def main():
                 st.session_state.current_citation_snippet = ""
 
     # (Removed) Global summary displays to avoid duplication; summaries are shown only inside Chat UI
+
+    # NotebookLM Section (routing)
+    if section == "NotebookLM":
+        render_notebooklm_features(uploaded, mode, model_name, top_p, top_k, max_tokens)
 
     # Quiz Section (routing)
     if section == "Quiz":
